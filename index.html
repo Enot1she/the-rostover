@@ -1,0 +1,57 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#251d20">
+<title>THE ROSTOVER · Декабрь 2026</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#372928;background:radial-gradient(ellipse at 50% 34%,#593c43,#211a1d 83%);font:16px Georgia,serif}
+main{min-height:100vh;min-height:100dvh;display:grid;place-items:center;position:relative;overflow:hidden;padding:32px 16px}
+.issue{position:absolute;width:min(80vw,111vh);aspect-ratio:400/260;display:flex;filter:blur(8px) brightness(.53);opacity:.83;pointer-events:none}
+.issue i{flex:1;background:linear-gradient(112deg,#596576,transparent 55%),linear-gradient(170deg,#bec2ca 38%,#9f755e 39%,#725346 67%,#eee1d1 68%);box-shadow:inset -12px 0 25px #211a1d44}
+.issue i+i{transform:scaleX(-1);background:linear-gradient(115deg,#c7c2cf,transparent 70%),linear-gradient(165deg,#bac5d0 40%,#705041 41%,#93765c 68%,#fff5ec 69%)}
+section{position:relative;width:min(100%,410px);padding:40px 36px 32px;text-align:center;background:#f9f3ea;box-shadow:0 18px 70px #10070877;border-radius:4px}
+h1{font-size:clamp(28px,8vw,40px);font-weight:400;letter-spacing:-.06em;margin:0}small{font-size:.39em;letter-spacing:-.03em;vertical-align:middle}
+.date{display:flex;gap:12px;align-items:center;margin:10px 0 36px;color:#865346;font-style:italic;font-size:14px}
+.date:before,.date:after{content:"";flex:1;border-top:1px solid #d5c6b7}
+label{display:block;font-size:20px;margin-bottom:16px}div.field{position:relative}
+input,button{width:100%;height:50px;border-radius:5px;font:16px system-ui;outline-offset:3px;outline-color:#975d53}
+input{padding:0 52px 0 15px;border:1px solid #c9b9ac;background:#fffcf7;color:#352828}
+button{border:none;background:#703c39;color:white;cursor:pointer}button:disabled{opacity:.7}
+#eye{position:absolute;right:0;width:48px;color:#725750;background:none;display:grid;place-items:center}
+#eye[aria-pressed=false] path:last-child{display:none}
+#msg{font:14px/1.35 system-ui;color:#903d35;margin:8px 0;min-height:19px}
+footer{margin-top:24px;color:#846c63;font-size:13px;font-style:italic}
+@media(max-width:600px){section{padding:34px 22px 26px}.issue{width:87vw;aspect-ratio:200/260}.issue i:first-child{display:none}}
+@media(max-height:500px){main{padding:10px}section{padding:15px 25px}.date{margin:4px 0 12px}footer{display:none}}
+</style></head>
+<body><main><div class="issue" aria-hidden="true"><i></i><i></i></div>
+<section role="dialog" aria-modal="true" aria-labelledby="name">
+<h1 id="name"><small>THE</small> ROSTOVER</h1><div class="date">Декабрь 2026</div>
+<form><label for="pw">Введите пароль</label><div class="field"><input type="password" id="pw" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required aria-describedby="msg" enterkeyhint="go">
+<button type="button" id="eye" aria-label="Показать пароль" aria-pressed="false"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/><path d="M3 3L21 21"/></svg></button></div>
+<div id="msg" role="status"></div><button id="submit">Открыть выпуск</button></form>
+<footer>№ 01 &nbsp; · &nbsp; Тираж 1 экземпляр</footer></section></main>
+<script>(()=>{
+const $=s=>document.querySelector(s),pw=$('#pw'),eye=$('#eye'),msg=$('#msg'),btn=$('#submit');
+eye.onclick=()=>{let show=pw.type==='password';pw.type=show?'text':'password';eye.setAttribute('aria-pressed',String(show));eye.setAttribute('aria-label',show?'Скрыть пароль':'Показать пароль')};
+pw.oninput=()=>msg.textContent='';
+const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+$('form').onsubmit=async e=>{
+ e.preventDefault();if(btn.disabled)return;
+ if(!window.crypto?.subtle){msg.textContent='Откройте сайт через HTTPS';return}
+ btn.disabled=true;msg.textContent='Проверяем пароль…';
+ let fail='Не удалось загрузить журнал. Попробуйте ещё раз.';
+ try{
+ const raw=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw.value),'PBKDF2',false,['deriveKey']);
+ const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:bytes('zJTg8+RE1MIat4Vv5xWxjg=='),iterations:600000},raw,{name:'AES-GCM',length:256},false,['decrypt']);
+ const unlock=arr=>crypto.subtle.decrypt({name:'AES-GCM',iv:arr.slice(0,12)},key,arr.slice(12));
+ try{await unlock(bytes('RMDGFekz0fhnUk9K6A9bFyOphK82HtoQM/KA2AhGqEP7RZc2oeDYCbKhJbo='))}catch{msg.textContent='Пароль не подошёл. Попробуйте ещё раз.';pw.focus();pw.select();return}
+ pw.value='';const files=["data/0.bin","data/1.bin","data/2.bin","data/3.bin","data/4.bin","data/5.bin","data/6.bin","data/7.bin","data/8.bin","data/9.bin","data/10.bin","data/11.bin","data/12.bin","data/13.bin","data/14.bin","data/15.bin","data/16.bin","data/17.bin","data/18.bin","data/19.bin","data/20.bin","data/21.bin","data/22.bin","data/23.bin","data/24.bin","data/25.bin","data/26.bin","data/27.bin","data/28.bin","data/29.bin","data/30.bin","data/31.bin","data/32.bin","data/33.bin","data/34.bin","data/35.bin","data/36.bin","data/37.bin","data/38.bin","data/39.bin","data/40.bin","data/41.bin","data/42.bin","data/43.bin","data/44.bin","data/45.bin","data/46.bin","data/47.bin","data/48.bin","data/49.bin","data/50.bin","data/51.bin","data/52.bin","data/53.bin","data/54.bin","data/55.bin","data/56.bin","data/57.bin","data/58.bin","data/59.bin","data/60.bin","data/61.bin","data/62.bin","data/63.bin","data/64.bin","data/65.bin","data/66.bin","data/67.bin","data/68.bin","data/69.bin","data/70.bin","data/71.bin","data/72.bin","data/73.bin","data/74.bin","data/75.bin","data/76.bin","data/77.bin","data/78.bin","data/79.bin","data/80.bin","data/81.bin","data/82.bin"],parts=[];let loaded=0;
+ msg.textContent='Открываем выпуск…';
+ async function read(i){let res=await fetch(files[i]);if(!res.ok)throw Error();parts[i]=await unlock(new Uint8Array(await res.arrayBuffer()));msg.textContent='Загружено '+Math.round(100*++loaded/files.length)+'%'}
+ for(let i=0;i<files.length;i+=3)await Promise.all(files.slice(i,i+3).map((_,j)=>read(i+j)));
+ const html=new TextDecoder().decode(parts[0]);const urls=parts.slice(1).map(a=>URL.createObjectURL(new Blob([a],{type:'image/webp'})));
+ const page=html.replace(/pages\/[0-9-]+\.webp/g,()=>urls.shift());
+ document.open();document.write(page);document.close()
+ }catch{msg.textContent=fail}finally{btn.disabled=false}
+};
+})();</script></body></html>
